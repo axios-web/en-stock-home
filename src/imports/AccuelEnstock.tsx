@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import svgPaths from "./svg-a91dm2bmw9";
 import imgImagePanierSurpriseLegumesDeSaison5Kg from "figma:asset/dc56df20c143941d7c391722002034eb3c273a36.png";
 import imgImageLotDe3PainsArtisanauxDeLaVeille from "figma:asset/ba05ea075b071544f2d1274a12b39c7f701c72cb.png";
@@ -337,14 +338,121 @@ function Container1() {
   );
 }
 
+function CategoryCarousel() {
+  const [page, setPage] = useState(0);
+
+  // 4 pages × 2 categories = 8 total
+  const pages = [
+    [
+      { label: "Alimentation", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80" },
+      { label: "Vêtements",    img: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80" },
+    ],
+    [
+      { label: "Maison",  img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" },
+      { label: "Tech",    img: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" },
+    ],
+    [
+      { label: "Beauté", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" },
+      { label: "Sport",  img: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=400&q=80" },
+    ],
+    [
+      { label: "Jardin", img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80" },
+      { label: "Livres", img: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" },
+    ],
+  ];
+
+  return (
+    <div style={{ width: "100%", paddingLeft: 16, paddingRight: 16, paddingTop: 16, paddingBottom: 14 }}>
+      {/* 2 cards per row */}
+      <div style={{ display: "flex", gap: 10 }}>
+        {pages[page].map((cat, i) => (
+          <button
+            key={i}
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              background: "transparent",
+              border: 0,
+              padding: 0,
+              cursor: "pointer",
+            }}
+          >
+            {/* Portrait rectangle image */}
+            <div
+              style={{
+                width: "100%",
+                height: 130,
+                borderRadius: 12,
+                overflow: "hidden",
+                border: "1.5px solid rgba(0,0,0,0.07)",
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src={cat.img}
+                alt={cat.label}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
+            {/* Label */}
+            <span
+              className="font-['Inter:Medium',sans-serif]"
+              style={{
+                display: "block",
+                marginTop: 8,
+                fontSize: 13,
+                fontWeight: 500,
+                color: "#0a0a0a",
+                textAlign: "center",
+                lineHeight: "16px",
+              }}
+            >
+              {cat.label}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {/* Dot indicators */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 6,
+          marginTop: 12,
+        }}
+      >
+        {pages.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setPage(i)}
+            style={{
+              width: i === page ? 20 : 6,
+              height: 6,
+              borderRadius: 3,
+              background: i === page ? "#009fb8" : "rgba(0,0,0,0.15)",
+              border: 0,
+              padding: 0,
+              cursor: "pointer",
+              transition: "width 0.3s ease",
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Section() {
   return (
     <div
-      className="absolute content-stretch flex flex-col gap-[16px] h-[282px] items-start left-0 px-[16px] top-[496px] w-[430px]"
+      className="absolute left-0 top-[404px] w-[430px] h-[200px]"
       data-name="Section"
     >
-      <Heading1 />
-      <Container1 />
+      <CategoryCarousel />
     </div>
   );
 }
@@ -1644,7 +1752,7 @@ function PrimitiveDiv() {
 function Section1() {
   return (
     <div
-      className="absolute h-[484px] left-[-1px] top-[655px] w-[430px]"
+      className="absolute h-[484px] left-[-1px] top-[620px] w-[430px]"
       data-name="Section"
     >
       <SectionHeader />
@@ -2950,7 +3058,7 @@ function PrimitiveDiv1() {
 function Section2() {
   return (
     <div
-      className="absolute h-[484px] left-[-1px] top-[1117px] w-[430px]"
+      className="absolute h-[484px] left-[-1px] top-[1410px] w-[430px]"
       data-name="Section"
     >
       <SectionHeader1 />
@@ -4274,7 +4382,7 @@ function PrimitiveDiv2() {
 function Section3() {
   return (
     <div
-      className="absolute h-[484px] left-[-1px] top-[1569px] w-[430px]"
+      className="absolute h-[484px] left-[-1px] top-[1862px] w-[430px]"
       data-name="Section"
     >
       <SectionHeader2 />
@@ -4785,7 +4893,7 @@ function Container68() {
 function WhyChooseSection() {
   return (
     <div
-      className="absolute h-[613.75px] left-[16px] top-[2061px] w-[398px]"
+      className="absolute h-[613.75px] left-[16px] top-[2354px] w-[398px]"
       data-name="WhyChooseSection"
     >
       <Heading14 />
@@ -4854,7 +4962,7 @@ function HelpSection() {
 function Section4() {
   return (
     <div
-      className="absolute content-stretch flex flex-col h-[302px] items-start left-[15px] pb-px pt-[49px] px-[49px] rounded-[24px] top-[2675px] w-[398px]"
+      className="absolute content-stretch flex flex-col h-[302px] items-start left-[15px] pb-px pt-[49px] px-[49px] rounded-[24px] top-[2968px] w-[398px]"
       data-name="Section"
       style={{
         backgroundImage:
@@ -4938,11 +5046,11 @@ function Container78() {
 function Button38() {
   return (
     <div
-      className="bg-[#009fb8] h-[40px] relative rounded-[16px] shrink-0 w-full"
+      className="bg-[#009fb8] h-[40px] relative rounded-[16px] w-[147px]"
       data-name="Button"
     >
-      <p className="-translate-x-1/2 absolute font-['Inter:Medium',sans-serif] font-medium leading-[24px] left-[181.92px] not-italic text-[16px] text-center text-white top-[7.5px] tracking-[-0.3125px] whitespace-nowrap">
-        Trouver une bonne affaire
+      <p className="-translate-x-1/2 absolute font-['Inter:Medium',sans-serif] font-medium leading-[24px] left-1/2 not-italic text-[14px] text-center text-white top-[7.5px] tracking-[-0.3125px] whitespace-nowrap">
+        Trouver une offre
       </p>
     </div>
   );
@@ -4951,14 +5059,14 @@ function Button38() {
 function Button39() {
   return (
     <div
-      className="bg-[rgba(255,255,255,0.95)] h-[40px] relative rounded-[16px] shrink-0 w-full"
+      className="bg-[rgba(255,255,255,0.95)] h-[40px] relative rounded-[16px] flex-1"
       data-name="Button"
     >
       <div
         aria-hidden="true"
         className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[16px]"
       />
-      <p className="-translate-x-1/2 absolute font-['Inter:Medium',sans-serif] font-medium leading-[24px] left-[182.98px] not-italic text-[#009fb8] text-[16px] text-center top-[7.5px] tracking-[-0.3125px] whitespace-nowrap">
+      <p className="-translate-x-1/2 absolute font-['Inter:Medium',sans-serif] font-medium leading-[24px] left-1/2 not-italic text-[#009fb8] text-[14px] text-center top-[7.5px] tracking-[-0.3125px] whitespace-nowrap">
         Inscrivez votre commerce
       </p>
     </div>
@@ -4968,7 +5076,7 @@ function Button39() {
 function Container79() {
   return (
     <div
-      className="absolute content-stretch flex flex-col gap-[12px] h-[92px] items-start left-0 top-[239px] w-[364px]"
+      className="absolute content-stretch flex flex-row gap-[10px] h-[40px] items-center left-0 top-[220px] w-[364px]"
       data-name="Container"
     >
       <Button38 />
@@ -4980,7 +5088,7 @@ function Container79() {
 function HeroSection2() {
   return (
     <div
-      className="-translate-x-1/2 -translate-y-1/2 absolute h-[346px] left-1/2 top-1/2 w-[364px]"
+      className="-translate-x-1/2 -translate-y-1/2 absolute h-[346px] left-1/2 top-[200px] w-[364px]"
       data-name="HeroSection"
     >
       <Container78 />
@@ -4989,10 +5097,422 @@ function HeroSection2() {
   );
 }
 
+function HeroSlideshow() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const totalSlides = 2;
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((s) => (s + 1) % totalSlides);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div
+      className="absolute left-0 top-[-2px] w-[430px]"
+      style={{ height: 330, overflow: "hidden" }}
+      data-name="HeroSlideshow"
+    >
+      {/* Slides track */}
+      <div
+        style={{
+          display: "flex",
+          width: `${totalSlides * 100}%`,
+          height: "100%",
+          transform: `translateX(-${(currentSlide / totalSlides) * 100}%)`,
+          transition: "transform 0.55s cubic-bezier(0.4,0,0.2,1)",
+        }}
+      >
+        {/* ─── Slide 1 : Hero actuel ─── */}
+        <div style={{ width: `${100 / totalSlides}%`, height: "100%", flexShrink: 0, position: "relative" }}>
+          {/* Background image + overlay */}
+          <img
+            alt=""
+            src={imgHeroSection}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+          />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.68), rgba(30,30,30,0.75))" }} />
+
+          {/* Content */}
+          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 364 }}>
+            <p style={{ color: "white", fontSize: 34, fontWeight: 900, lineHeight: 1.2, marginBottom: 10, letterSpacing: 0.3 }}>
+              Les bonnes affaires à portée de clic
+            </p>
+            <p style={{ color: "rgba(255,255,255,0.88)", fontSize: 15, lineHeight: 1.5, marginBottom: 20 }}>
+              Découvrez des produits locaux et éco-responsables à prix réduits.
+            </p>
+            <div style={{ display: "flex", gap: 10 }}>
+              <div style={{ flex: 1, height: 42, background: "#009fb8", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(0,159,184,0.45)" }}>
+                <span style={{ color: "white", fontSize: 14, fontWeight: 600, fontFamily: "Inter, sans-serif" }}>Trouver une offre</span>
+              </div>
+              <div style={{ flex: 1, height: 42, background: "rgba(255,255,255,0.95)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(255,255,255,0.6)" }}>
+                <span style={{ color: "#009fb8", fontSize: 14, fontWeight: 600, fontFamily: "Inter, sans-serif" }}>Mon commerce</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ─── Slide 2 : Promo Naturalia ─── */}
+        <div style={{ width: `${100 / totalSlides}%`, height: "100%", flexShrink: 0, position: "relative", background: "linear-gradient(135deg, #064e3b 0%, #047857 45%, #059669 100%)" }}>
+          {/* Decorative shapes */}
+          <div style={{ position: "absolute", right: -50, top: -50, width: 260, height: 260, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
+          <div style={{ position: "absolute", right: 30, bottom: -60, width: 180, height: 180, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} />
+          <div style={{ position: "absolute", left: -30, bottom: -20, width: 120, height: 120, borderRadius: "50%", background: "rgba(167,243,208,0.1)" }} />
+          {/* Leaf pattern overlay */}
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 75% 40%, rgba(52,211,153,0.2) 0%, transparent 60%)" }} />
+
+          {/* Content */}
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 28px" }}>
+            {/* Partner badge */}
+            <div style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.15)", backdropFilter: "blur(6px)", borderRadius: 20, padding: "5px 12px", marginBottom: 14, border: "1px solid rgba(255,255,255,0.2)" }}>
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#4ade80", display: "inline-block" }} />
+              <span style={{ color: "rgba(255,255,255,0.95)", fontSize: 10.5, fontWeight: 600, letterSpacing: 0.6, textTransform: "uppercase", fontFamily: "Inter, sans-serif" }}>Partenaire ENSTOCK</span>
+            </div>
+
+            {/* Brand */}
+            <p style={{ color: "rgba(167,243,208,0.9)", fontSize: 12, fontWeight: 500, marginBottom: 4, letterSpacing: 0.3, fontFamily: "Inter, sans-serif" }}>
+              Naturalia · Épicerie Bio
+            </p>
+
+            {/* Headline */}
+            <p style={{ color: "white", fontSize: 26, fontWeight: 900, lineHeight: 1.2, marginBottom: 6, fontFamily: "Inter, sans-serif" }}>
+              Fruits &amp; Légumes Bio
+              <br />
+              <span style={{ color: "#6ee7b7" }}>jusqu'à -40%</span> cette semaine
+            </p>
+
+            {/* Sub */}
+            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 13, lineHeight: 1.45, marginBottom: 20, fontFamily: "Inter, sans-serif" }}>
+              Commandez vos paniers de saison et récupérez-les en magasin.
+            </p>
+
+            {/* CTA row */}
+            <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+              <div style={{ height: 42, background: "white", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 22px", boxShadow: "0 4px 14px rgba(0,0,0,0.2)" }}>
+                <span style={{ color: "#059669", fontSize: 14, fontWeight: 700, fontFamily: "Inter, sans-serif" }}>Voir les offres →</span>
+              </div>
+              <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 11, fontFamily: "Inter, sans-serif" }}>Jusqu'au 31 mars</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ─── Dots indicator ─── */}
+      <div style={{ position: "absolute", bottom: 12, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 6, zIndex: 2 }}>
+        {Array.from({ length: totalSlides }).map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrentSlide(i)}
+            style={{
+              width: i === currentSlide ? 22 : 7,
+              height: 7,
+              borderRadius: 4,
+              background: i === currentSlide ? "white" : "rgba(255,255,255,0.45)",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+              transition: "width 0.3s ease, background 0.3s ease",
+              outline: "none",
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function NearbyMerchantsCarousel() {
+  const [locationStatus, setLocationStatus] = useState<
+    "idle" | "requesting" | "granted" | "denied"
+  >("idle");
+
+  const merchants = [
+    {
+      id: 1,
+      name: "Restaurant Le Manta",
+      merchantLink: "Boulangerie Louise",
+      city: "Saint-Paul",
+      distance: "193 m",
+      rating: "4.5",
+      openUntil: "15:00",
+      isOpen: true,
+      photo:
+        "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80",
+    },
+    {
+      id: 2,
+      name: "Chez Élise",
+      merchantLink: "Chez Élise",
+      city: "Saint-Denis",
+      distance: "215 m",
+      rating: "4.3",
+      openUntil: "20:00",
+      isOpen: true,
+      photo:
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80",
+    },
+    {
+      id: 3,
+      name: "Bio & Nature",
+      merchantLink: "Bio & Nature",
+      city: "Le Port",
+      distance: "340 m",
+      rating: "4.7",
+      openUntil: "19:30",
+      isOpen: true,
+      photo:
+        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80",
+    },
+    {
+      id: 4,
+      name: "Boulangerie Créole",
+      merchantLink: "Boulangerie Créole",
+      city: "Sainte-Marie",
+      distance: "450 m",
+      rating: "4.6",
+      openUntil: "18:00",
+      isOpen: true,
+      photo:
+        "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80",
+    },
+    {
+      id: 5,
+      name: "Le Marché Fleuri",
+      merchantLink: "Le Marché Fleuri",
+      city: "Saint-André",
+      distance: "620 m",
+      rating: "4.4",
+      openUntil: null,
+      isOpen: false,
+      photo:
+        "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=400&q=80",
+    },
+  ];
+
+  useEffect(() => {
+    if (!navigator.geolocation) {
+      setLocationStatus("denied");
+      return;
+    }
+    setLocationStatus("requesting");
+    navigator.geolocation.getCurrentPosition(
+      () => setLocationStatus("granted"),
+      () => setLocationStatus("denied"),
+      { timeout: 8000 }
+    );
+  }, []);
+
+  const locationLabel =
+    locationStatus === "requesting"
+      ? "Détection en cours…"
+      : locationStatus === "granted"
+        ? "Saint-Denis, La Réunion"
+        : locationStatus === "denied"
+          ? "Activez la géolocalisation"
+          : "";
+
+  return (
+    <div
+      className="absolute left-0 w-[430px]"
+      style={{ top: 1114, height: 280 }}
+      data-name="NearbyMerchantsCarousel"
+    >
+      {/* ── Header : même style que SectionHeader ── */}
+      <div className="absolute content-stretch flex h-[36px] items-center justify-between left-[16px] top-[0px] w-[398px]">
+        {/* Titre */}
+        <div className="relative shrink-0">
+          <p className="font-['Inter:Bold',sans-serif] font-bold leading-[32px] not-italic text-[#0a0a0a] text-[24px] tracking-[0.0703px] whitespace-nowrap">
+            Près de chez vous
+          </p>
+        </div>
+        {/* Voir tout + localisation */}
+        <div className="flex flex-col items-end gap-[2px]">
+          <button
+            className="flex items-center gap-[4px] bg-transparent border-0 cursor-pointer p-0"
+            style={{ outline: "none" }}
+          >
+            <p className="font-['Inter:Medium',sans-serif] font-medium leading-[20px] not-italic text-[#009fb8] text-[14px] tracking-[-0.1504px] whitespace-nowrap">
+              Voir tout
+            </p>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="#009fb8"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5.25 10.5L8.75 7L5.25 3.5" />
+            </svg>
+          </button>
+          {/* Localisation sous-titre */}
+          <div className="flex items-center gap-[3px]">
+            {locationStatus === "granted" && (
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#009fb8"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            )}
+            {locationStatus === "requesting" && (
+              <span
+                className="inline-block rounded-full bg-[#f59e0b]"
+                style={{ width: 6, height: 6, flexShrink: 0 }}
+              />
+            )}
+            <p
+              className={`font-['Inter:Regular',sans-serif] font-normal leading-[16px] not-italic text-[11px] tracking-[-0.1504px] whitespace-nowrap ${
+                locationStatus === "denied"
+                  ? "text-[#717182]"
+                  : "text-[#717182]"
+              }`}
+            >
+              {locationLabel}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Horizontal cards scroll ── */}
+      <div
+        className="absolute left-0 w-full"
+        style={{
+          top: 48,
+          overflowX: "auto",
+          display: "flex",
+          gap: 12,
+          paddingLeft: 16,
+          scrollbarWidth: "none",
+        }}
+      >
+        {merchants.map((m) => (
+          <div
+            key={m.id}
+            className="bg-white rounded-[24px] relative shrink-0"
+            style={{
+              width: 280,
+              border: "1px solid rgba(0,0,0,0.1)",
+              overflow: "hidden",
+            }}
+          >
+            {/* ── Photo area (identique aux ProductCard existantes) ── */}
+            <div
+              className="relative shrink-0"
+              style={{ height: 160, width: 278, overflow: "hidden" }}
+            >
+              <img
+                src={m.photo}
+                alt={m.name}
+                className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
+              />
+
+              {/* Badge distance (style Badge existant : bg-white/95, text-[#009fb8], rounded-[8px]) */}
+              <div className="absolute content-stretch flex h-[36px] items-start justify-between left-[16px] top-[16px] w-[246px]">
+                <div className="bg-[rgba(255,255,255,0.95)] h-[22px] relative rounded-[8px] shrink-0">
+                  <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full px-[9px] py-[3px]">
+                    <p className="font-['Inter:Bold',sans-serif] font-bold leading-[16px] not-italic shrink-0 text-[#009fb8] text-[12px] whitespace-nowrap">
+                      À {m.distance}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Badge ouvert/fermé (style Badge1 existant : bg-[#a8e10c] / rouge) */}
+                <div
+                  className={`h-[22px] relative rounded-[8px] shrink-0 ${m.isOpen ? "bg-[#a8e10c]" : "bg-[rgba(0,0,0,0.55)]"}`}
+                >
+                  <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full px-[9px] py-[3px]">
+                    <p className="font-['Inter:Black',sans-serif] font-black leading-[16px] not-italic shrink-0 text-[12px] text-white whitespace-nowrap">
+                      {m.isOpen
+                        ? `Ouvert · ${m.openUntil}`
+                        : "Fermé"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Heart button (style Button9 existant) */}
+              <div className="absolute" style={{ top: 16, right: 16 }}>
+                <div className="bg-[rgba(255,255,255,0.95)] relative rounded-[16777200px] shrink-0 size-[36px]">
+                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center px-[10px] relative size-full">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#717182"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Infos (même style que les info-cards existantes) ── */}
+            <div className="flex flex-col gap-[6px] px-[16px] py-[12px]">
+              {/* Nom du marchand (bold, #0a0a0a) */}
+              <p className="font-['Inter:Bold',sans-serif] font-bold leading-[20px] not-italic text-[#0a0a0a] text-[14px] tracking-[-0.1504px] whitespace-nowrap truncate">
+                {m.name}
+              </p>
+
+              {/* Lien marchand + note (même style Text3 / #009fb8) */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-[4px]">
+                  <p className="font-['Inter:Medium',sans-serif] font-medium leading-[20px] not-italic text-[#009fb8] text-[13px] tracking-[-0.1504px] whitespace-nowrap">
+                    {m.city}
+                  </p>
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    stroke="#009fb8"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5.25 10.5L8.75 7L5.25 3.5" />
+                  </svg>
+                </div>
+
+                {/* Note ★ (FDC700 comme existant) */}
+                <div className="flex items-center gap-[4px]">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="#FDC700" stroke="#FDC700" strokeLinecap="round" strokeLinejoin="round" strokeWidth="0">
+                    <path d="M6 1l1.545 3.13L11 4.635l-2.5 2.435.59 3.44L6 8.86l-3.09 1.65.59-3.44L1 4.635l3.455-.505z" />
+                  </svg>
+                  <p className="font-['Inter:Bold',sans-serif] font-bold leading-[16px] not-italic text-[#0a0a0a] text-[12px] whitespace-nowrap">
+                    {m.rating}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+        {/* Sentinel right padding */}
+        <div className="shrink-0 w-[4px]" />
+      </div>
+    </div>
+  );
+}
+
 function Container77() {
   return (
     <div
-      className="absolute h-[380px] left-0 top-[-2px] w-[430px]"
+      className="absolute h-[330px] left-0 top-[-2px] w-[430px]"
       data-name="Container"
     >
       <img
@@ -5140,7 +5660,7 @@ function Button40() {
 function SearchBar() {
   return (
     <div
-      className="absolute bg-white content-stretch flex gap-[8px] h-[50px] items-center left-[16px] px-[7px] py-px rounded-[16px] top-[405px] w-[398px]"
+      className="absolute bg-white content-stretch flex gap-[8px] h-[50px] items-center left-[16px] px-[7px] py-px rounded-[16px] top-[355px] w-[398px]"
       data-name="SearchBar"
     >
       <div
@@ -5156,7 +5676,7 @@ function SearchBar() {
 function MainContent() {
   return (
     <div
-      className="h-[3091px] relative shrink-0 w-full"
+      className="h-[3460px] relative shrink-0 w-full"
       data-name="Main Content"
     >
       <Section />
@@ -5165,8 +5685,8 @@ function MainContent() {
       <Section3 />
       <WhyChooseSection />
       <Section4 />
-      <Container77 />
-      <SearchBar />
+      <HeroSlideshow />
+      <NearbyMerchantsCarousel />
     </div>
   );
 }
@@ -5174,7 +5694,7 @@ function MainContent() {
 function Container() {
   return (
     <div
-      className="absolute bg-white content-stretch flex flex-col h-[3156px] items-start left-0 pt-[65px] shadow-[0px_25px_50px_0px_rgba(0,0,0,0.25)] top-0 w-[430px]"
+      className="absolute bg-white content-stretch flex flex-col h-[3604px] items-start left-0 pt-[144px] shadow-[0px_25px_50px_0px_rgba(0,0,0,0.25)] top-0 w-[430px]"
       data-name="Container"
     >
       <MainContent />
@@ -5286,14 +5806,187 @@ function Button42() {
   );
 }
 
+function AnnouncementBar() {
+  const messages = [
+    "🌿 NOUVEAU · Trouvez des produits bio en bons plans avec Naturalia",
+    "🔥 VENTES FLASH · Découvrez les meilleures offres de la semaine",
+    "🥕 PROMO · -30% sur les paniers légumes de saison ce weekend",
+    "📦 CLICK & COLLECT · Disponible dans 50+ commerces locaux près de chez vous",
+    "⭐ TOP VENDEURS · Boulangeries, épiceries et artisans en réduction",
+  ];
+  const text = messages.join("     •     ");
+
+  return (
+    <>
+      <style>{`
+        @keyframes ticker-scroll {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+          animation: ticker-scroll 35s linear infinite;
+          will-change: transform;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+      `}</style>
+      <div
+        style={{
+          height: 36,
+          background:
+            "linear-gradient(90deg, #007d92 0%, #009FB7 50%, #00b8d4 100%)",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          width: "100%",
+          flexShrink: 0,
+        }}
+      >
+        <div
+          className="ticker-track"
+          style={{ display: "inline-flex", whiteSpace: "nowrap" }}
+        >
+          <span
+            style={{
+              color: "rgba(255,255,255,0.95)",
+              fontSize: 11.5,
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 500,
+              letterSpacing: 0.1,
+              paddingRight: 80,
+            }}
+          >
+            {text}
+          </span>
+          <span
+            style={{
+              color: "rgba(255,255,255,0.95)",
+              fontSize: 11.5,
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 500,
+              letterSpacing: 0.1,
+              paddingRight: 80,
+            }}
+          >
+            {text}
+          </span>
+        </div>
+      </div>
+    </>
+  );
+}
+
 function Container81() {
   return (
-    <div className="h-[64px] relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-row items-center size-full">
-        <div className="content-stretch flex items-center justify-between pl-[16px] pr-[16.008px] relative size-full">
-          <Button41 />
-          <Heading />
-          <Button42 />
+    <div className="h-[56px] relative shrink-0 w-full" data-name="Container">
+      <div className="content-stretch flex items-center justify-between px-[12px] relative size-full">
+        {/* ── Left : Hamburger menu ── */}
+        <button
+          className="relative flex items-center justify-center shrink-0 bg-transparent border-0 cursor-pointer rounded-[12px]"
+          style={{ width: 44, height: 44 }}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            fill="none"
+            stroke="#0a0a0a"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          >
+            <line x1="2.5" y1="5.5" x2="19.5" y2="5.5" />
+            <line x1="2.5" y1="11" x2="19.5" y2="11" />
+            <line x1="2.5" y1="16.5" x2="19.5" y2="16.5" />
+          </svg>
+        </button>
+
+        {/* ── Centre : Logo (centré absolument) ── */}
+        <div
+          className="absolute left-1/2 -translate-x-1/2 overflow-hidden pointer-events-none"
+          style={{ width: 120, height: 32 }}
+        >
+          <img
+            alt="ENSTOCK"
+            className="h-full w-full object-contain"
+            src={imgLogoTestIa01C1}
+          />
+        </div>
+
+        {/* ── Right : panier + notifications ── */}
+        <div className="flex items-center gap-[4px]">
+          {/* Cloche notifications */}
+          <button
+            className="relative flex items-center justify-center shrink-0 bg-transparent border-0 cursor-pointer rounded-[12px]"
+            style={{ width: 44, height: 44 }}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0a0a0a"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            {/* Badge rouge */}
+            <span
+              className="absolute bg-[#FF7E5F] rounded-full"
+              style={{
+                width: 8,
+                height: 8,
+                top: 10,
+                right: 10,
+                border: "1.5px solid white",
+              }}
+            />
+          </button>
+
+          {/* Panier */}
+          <button
+            className="relative flex items-center justify-center shrink-0 bg-transparent border-0 cursor-pointer rounded-[12px]"
+            style={{ width: 44, height: 44 }}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0a0a0a"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            {/* Badge nombre articles */}
+            <span
+              className="absolute flex items-center justify-center bg-[#009fb8] rounded-full"
+              style={{
+                width: 16,
+                height: 16,
+                top: 6,
+                right: 6,
+                border: "1.5px solid white",
+              }}
+            >
+              <span
+                style={{
+                  color: "white",
+                  fontSize: 9,
+                  fontWeight: 800,
+                  fontFamily: "Inter, sans-serif",
+                  lineHeight: 1,
+                }}
+              >
+                3
+              </span>
+            </span>
+          </button>
         </div>
       </div>
     </div>
@@ -5303,14 +5996,148 @@ function Container81() {
 function Header() {
   return (
     <div
-      className="absolute bg-[rgba(255,255,255,0.6)] content-stretch flex flex-col h-[65px] items-start left-0 pb-px top-0 w-[430px]"
+      className="absolute flex flex-col left-0 top-0 w-[430px]"
       data-name="Header"
+      style={{
+        height: 144,
+        zIndex: 10,
+        background: "white",
+      }}
     >
+      {/* ── Couche 1 : Ticker d'annonces ── */}
+      <AnnouncementBar />
+
+      {/* ── Couches 2+3 : Nav + Search ── */}
       <div
-        aria-hidden="true"
-        className="absolute border-[rgba(0,0,0,0.1)] border-b border-solid inset-0 pointer-events-none"
-      />
-      <Container81 />
+        className="flex flex-col w-full"
+        style={{
+          flex: 1,
+          background: "rgba(255,255,255,0.97)",
+          backdropFilter: "blur(14px)",
+          borderBottom: "1px solid rgba(0,0,0,0.07)",
+          boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
+        }}
+      >
+        {/* Couche 2 : Logo + nav icons (56px) */}
+        <Container81 />
+
+        {/* Couche 3 : Barre de recherche (44px) */}
+        <div
+          className="flex items-center w-full"
+          style={{ height: 52, paddingLeft: 12, paddingRight: 12, paddingBottom: 8 }}
+        >
+          <div
+            className="flex items-center w-full rounded-[12px] overflow-hidden"
+            style={{
+              height: 42,
+              background: "#f0f2f5",
+            }}
+          >
+            {/* Chip localisation */}
+            <button
+              className="flex items-center shrink-0 bg-transparent border-0 cursor-pointer"
+              style={{ gap: 4, paddingLeft: 10, paddingRight: 8, height: "100%" }}
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#009fb8"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span
+                className="font-['Inter:Medium',sans-serif]"
+                style={{
+                  fontSize: 12,
+                  color: "#009fb8",
+                  whiteSpace: "nowrap",
+                  fontWeight: 600,
+                }}
+              >
+                Saint-Denis
+              </span>
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#009fb8"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+
+            {/* Séparateur vertical */}
+            <div
+              className="shrink-0 bg-[rgba(0,0,0,0.12)]"
+              style={{ width: 1, height: 18 }}
+            />
+
+            {/* Zone de recherche */}
+            <div
+              className="flex items-center flex-1"
+              style={{ gap: 6, paddingLeft: 10, paddingRight: 8 }}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#9ca3af"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+              <span
+                className="font-['Inter:Regular',sans-serif] truncate"
+                style={{ fontSize: 13, color: "#9ca3af" }}
+              >
+                Rechercher un produit…
+              </span>
+            </div>
+
+            {/* Bouton filtres */}
+            <button
+              className="flex items-center justify-center shrink-0 border-0 cursor-pointer rounded-[8px]"
+              style={{
+                width: 30,
+                height: 30,
+                marginRight: 3,
+                background: "#009fb8",
+              }}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              >
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="16" y2="12" />
+                <line x1="4" y1="18" x2="12" y2="18" />
+                <circle cx="18" cy="6" r="2.5" fill="white" stroke="white" />
+                <circle cx="19" cy="12" r="2.5" fill="white" stroke="white" />
+                <circle cx="16" cy="18" r="2.5" fill="white" stroke="white" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -5644,7 +6471,7 @@ function Container82() {
 function BottomNav() {
   return (
     <div
-      className="absolute bg-[rgba(255,255,255,0.6)] content-stretch flex flex-col h-[73px] items-start left-0 pt-px top-[3083px] w-[430px]"
+      className="absolute bg-[rgba(255,255,255,0.6)] content-stretch flex flex-col h-[73px] items-start left-0 pt-px top-[3378px] w-[430px]"
       data-name="BottomNav"
     >
       <div
@@ -5665,18 +6492,6 @@ function App() {
       <Container />
       <Header />
       <BottomNav />
-      <div
-        className="absolute h-[30px] left-[163px] top-[17px] w-[119px]"
-        data-name="Logo test IA 01c 1"
-      >
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img
-            alt=""
-            className="absolute h-full left-[0.03%] max-w-none top-0 w-[97.42%]"
-            src={imgLogoTestIa01C1}
-          />
-        </div>
-      </div>
     </div>
   );
 }

@@ -158,8 +158,15 @@ export default function Products() {
 
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="font-['Inter:Medium',sans-serif] text-xs h-6">
-                        Stock: {product.stock}
+                      <Badge
+                        variant="outline"
+                        className={`font-['Inter:Medium',sans-serif] text-xs h-6 ${
+                          product.stock <= 5
+                            ? "border-[#FF7E5F]/40 bg-[#fff5f0] text-[#d94f35]"
+                            : ""
+                        }`}
+                      >
+                        {product.stock <= 5 && "⚠ "}Stock: {product.stock}
                       </Badge>
                       {product.isVisible ? (
                         <Badge className="bg-[#A8E10C] hover:bg-[#A8E10C] text-white font-['Inter:Medium',sans-serif] text-xs h-6">

@@ -3,7 +3,7 @@ import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
 import { DashboardLayout } from "../components/dashboard/dashboard-layout";
-import { 
+import {
   Plus,
   TrendingUp,
   Eye,
@@ -11,11 +11,11 @@ import {
   AlertCircle,
   ChevronRight,
   Settings,
-  ShoppingBag
+  ShoppingBag,
+  ArrowUpRight
 } from "lucide-react";
 
 export default function Dashboard() {
-  // Données mockées
   const stats = {
     dailyRevenue: "245.50",
     monthlyRevenue: "3,872.00",
@@ -45,22 +45,34 @@ export default function Dashboard() {
     {
       icon: Plus,
       label: "Ajouter un produit",
+      description: "Mettre en vente un article",
       color: "bg-[#FF7E5F]",
+      bgLight: "bg-[#fff5f0]",
       link: "/add-product"
     },
     {
       icon: ShoppingBag,
       label: "Gérer les commandes",
+      description: "3 commandes en attente",
       color: "bg-[#009FB7]",
+      bgLight: "bg-[#e5f5f8]",
       link: "/orders"
     },
     {
       icon: Settings,
       label: "Gérer l'abonnement",
+      description: "Formule Premium active",
       color: "bg-[#A8E10C]",
+      bgLight: "bg-[#f4fce3]",
       link: "/subscription"
     }
   ];
+
+  const today = new Date().toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
 
   return (
     <DashboardLayout
@@ -68,81 +80,95 @@ export default function Dashboard() {
       description="Bienvenue sur votre espace commerçant"
       subscriptionActive={stats.subscriptionActive}
     >
+      {/* Greeting Banner */}
+      <div className="px-6 pt-5 pb-2">
+        <div className="rounded-2xl bg-gradient-to-br from-[#009FB7] to-[#007d92] p-5 text-white">
+          <p className="font-['Inter:Regular',sans-serif] text-xs text-white/70 capitalize mb-1">{today}</p>
+          <h2 className="font-['Inter:Bold',sans-serif] font-bold text-lg leading-tight mb-3">
+            Boulangerie Louise 👋
+          </h2>
+          <div className="flex items-center gap-2">
+            <div className="flex-1 h-1.5 rounded-full bg-white/20">
+              <div className="h-full w-[65%] rounded-full bg-white/80" />
+            </div>
+            <span className="font-['Inter:Medium',sans-serif] text-xs text-white/80">65% objectif mensuel</span>
+          </div>
+        </div>
+      </div>
+
       {/* KPIs Section */}
-      <div className="px-6 py-6 space-y-4">
-        <h2 className="font-['Inter:Bold',sans-serif] font-bold text-lg text-[#0a0a0a]">
+      <div className="px-6 py-4 space-y-3">
+        <h2 className="font-['Inter:Bold',sans-serif] font-bold text-base text-[#0a0a0a]">
           Chiffres clés
         </h2>
-        
+
         <div className="grid grid-cols-2 gap-3">
           {/* CA du jour */}
-          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm">
-            <div className="flex items-start justify-between mb-2">
-              <div className="w-10 h-10 rounded-lg bg-[#e5f5f8] flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-[#009FB7]" />
-              </div>
+          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm bg-gradient-to-br from-white to-[#f0fbfd]">
+            <div className="w-9 h-9 rounded-xl bg-[#e5f5f8] flex items-center justify-center mb-3">
+              <TrendingUp className="w-4 h-4 text-[#009FB7]" />
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-1">
+            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-0.5">
               CA du jour
             </p>
             <p className="font-['Inter:Bold',sans-serif] font-bold text-xl text-[#0a0a0a]">
               {stats.dailyRevenue}€
             </p>
-            <p className="font-['Inter:Medium',sans-serif] text-xs text-[#A8E10C] mt-1">
-              +12% vs hier
-            </p>
+            <div className="flex items-center gap-1 mt-1.5">
+              <ArrowUpRight className="w-3 h-3 text-[#4a7c00]" />
+              <p className="font-['Inter:Medium',sans-serif] text-xs text-[#4a7c00]">
+                +12% vs hier
+              </p>
+            </div>
           </Card>
 
           {/* CA du mois */}
-          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm">
-            <div className="flex items-start justify-between mb-2">
-              <div className="w-10 h-10 rounded-lg bg-[#fff5f0] flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-[#FF7E5F]" />
-              </div>
+          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm bg-gradient-to-br from-white to-[#fff8f5]">
+            <div className="w-9 h-9 rounded-xl bg-[#fff5f0] flex items-center justify-center mb-3">
+              <TrendingUp className="w-4 h-4 text-[#FF7E5F]" />
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-1">
+            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-0.5">
               CA du mois
             </p>
             <p className="font-['Inter:Bold',sans-serif] font-bold text-xl text-[#0a0a0a]">
               {stats.monthlyRevenue}€
             </p>
-            <p className="font-['Inter:Medium',sans-serif] text-xs text-[#A8E10C] mt-1">
-              +8% vs mois dernier
-            </p>
+            <div className="flex items-center gap-1 mt-1.5">
+              <ArrowUpRight className="w-3 h-3 text-[#4a7c00]" />
+              <p className="font-['Inter:Medium',sans-serif] text-xs text-[#4a7c00]">
+                +8% vs mois dernier
+              </p>
+            </div>
           </Card>
 
           {/* Vues */}
-          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm">
-            <div className="flex items-start justify-between mb-2">
-              <div className="w-10 h-10 rounded-lg bg-[#f0fdf4] flex items-center justify-center">
-                <Eye className="w-5 h-5 text-[#A8E10C]" />
-              </div>
+          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm bg-gradient-to-br from-white to-[#f9fef0]">
+            <div className="w-9 h-9 rounded-xl bg-[#f4fce3] flex items-center justify-center mb-3">
+              <Eye className="w-4 h-4 text-[#6a9c00]" />
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-1">
+            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-0.5">
               Vues aujourd'hui
             </p>
             <p className="font-['Inter:Bold',sans-serif] font-bold text-xl text-[#0a0a0a]">
               {stats.views}
             </p>
-            <p className="font-['Inter:Medium',sans-serif] text-xs text-[#717182] mt-1">
+            <p className="font-['Inter:Medium',sans-serif] text-xs text-[#717182] mt-1.5">
               Sur vos annonces
             </p>
           </Card>
 
           {/* Commandes */}
-          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm">
-            <div className="flex items-start justify-between mb-2">
-              <div className="w-10 h-10 rounded-lg bg-[#e5f5f8] flex items-center justify-center">
-                <ShoppingBag className="w-5 h-5 text-[#009FB7]" />
-              </div>
+          <Card className="p-4 border border-[rgba(0,0,0,0.06)] shadow-sm bg-gradient-to-br from-white to-[#f0fbfd]">
+            <div className="w-9 h-9 rounded-xl bg-[#e5f5f8] flex items-center justify-center mb-3">
+              <ShoppingBag className="w-4 h-4 text-[#009FB7]" />
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-1">
+            <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mb-0.5">
               Commandes
             </p>
             <p className="font-['Inter:Bold',sans-serif] font-bold text-xl text-[#0a0a0a]">
               {stats.ordersToday}
             </p>
-            <p className="font-['Inter:Medium',sans-serif] text-xs text-[#717182] mt-1">
+            <p className="font-['Inter:Medium',sans-serif] text-xs text-[#717182] mt-1.5">
               Aujourd'hui
             </p>
           </Card>
@@ -150,36 +176,42 @@ export default function Dashboard() {
       </div>
 
       {/* Notifications Section */}
-      <div className="px-6 py-4 space-y-4">
+      <div className="px-6 py-4 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-['Inter:Bold',sans-serif] font-bold text-lg text-[#0a0a0a]">
+          <h2 className="font-['Inter:Bold',sans-serif] font-bold text-base text-[#0a0a0a]">
             Notifications
           </h2>
-          <Badge variant="outline" className="font-['Inter:Medium',sans-serif] text-xs">
+          <Badge className="bg-[#FF7E5F] text-white font-['Inter:Medium',sans-serif] text-xs h-5 px-2">
             {notifications.length}
           </Badge>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {notifications.map((notif) => (
-            <Card 
+            <Card
               key={notif.id}
-              className={`p-4 border ${notif.type === 'warning' ? 'border-[#FF7E5F]/20 bg-[#fff5f0]' : 'border-[#009FB7]/20 bg-[#e5f5f8]'}`}
+              className={`p-4 border ${notif.type === 'warning' ? 'border-[#FF7E5F]/25 bg-[#fff8f5]' : 'border-[#009FB7]/20 bg-[#f0fbfd]'}`}
             >
               <div className="flex items-start gap-3">
-                {notif.type === 'warning' ? (
-                  <AlertCircle className="w-5 h-5 text-[#FF7E5F] flex-shrink-0 mt-0.5" />
-                ) : (
-                  <CheckCircle className="w-5 h-5 text-[#009FB7] flex-shrink-0 mt-0.5" />
-                )}
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                  notif.type === 'warning' ? 'bg-[#FF7E5F]/15' : 'bg-[#009FB7]/15'
+                }`}>
+                  {notif.type === 'warning' ? (
+                    <AlertCircle className="w-4 h-4 text-[#FF7E5F]" />
+                  ) : (
+                    <CheckCircle className="w-4 h-4 text-[#009FB7]" />
+                  )}
+                </div>
                 <div className="flex-1">
                   <p className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-sm text-[#0a0a0a]">
                     {notif.title}
                   </p>
-                  <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mt-1">
+                  <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mt-0.5">
                     {notif.description}
                   </p>
-                  <button className="font-['Inter:Medium',sans-serif] text-xs text-[#009FB7] mt-2 inline-flex items-center gap-1 hover:underline">
+                  <button className={`font-['Inter:Medium',sans-serif] text-xs mt-2 inline-flex items-center gap-1 ${
+                    notif.type === 'warning' ? 'text-[#FF7E5F]' : 'text-[#009FB7]'
+                  }`}>
                     {notif.action}
                     <ChevronRight className="w-3 h-3" />
                   </button>
@@ -191,25 +223,32 @@ export default function Dashboard() {
       </div>
 
       {/* Actions rapides */}
-      <div className="px-6 py-4 space-y-4">
-        <h2 className="font-['Inter:Bold',sans-serif] font-bold text-lg text-[#0a0a0a]">
+      <div className="px-6 py-4 space-y-3 pb-6">
+        <h2 className="font-['Inter:Bold',sans-serif] font-bold text-base text-[#0a0a0a]">
           Actions rapides
         </h2>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {quickActions.map((action, index) => {
             const Icon = action.icon;
             return (
               <Link to={action.link} key={index}>
-                <Card className="p-4 border border-[rgba(0,0,0,0.06)] hover:shadow-md transition-shadow cursor-pointer">
+                <Card className="p-4 border border-[rgba(0,0,0,0.06)] hover:shadow-md active:scale-[0.98] transition-all cursor-pointer">
                   <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-xl ${action.color} flex items-center justify-center flex-shrink-0`}>
-                      <Icon className="w-6 h-6 text-white" />
+                    <div className={`w-11 h-11 rounded-2xl ${action.color} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                      <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <p className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-sm text-[#0a0a0a] flex-1">
-                      {action.label}
-                    </p>
-                    <ChevronRight className="w-5 h-5 text-[#717182]" />
+                    <div className="flex-1">
+                      <p className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-sm text-[#0a0a0a]">
+                        {action.label}
+                      </p>
+                      <p className="font-['Inter:Regular',sans-serif] text-xs text-[#717182] mt-0.5">
+                        {action.description}
+                      </p>
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-[#f5f5f5] flex items-center justify-center flex-shrink-0">
+                      <ChevronRight className="w-4 h-4 text-[#717182]" />
+                    </div>
                   </div>
                 </Card>
               </Link>

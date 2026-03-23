@@ -2,9 +2,9 @@ import { Link } from "react-router";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
-import { DashboardLayout } from "../components/dashboard/dashboard-layout";
+import { MobileNav } from "../components/dashboard/mobile-nav";
 import imgLogoTestIa01C1 from "figma:asset/f517dcf09da291d456e4bf628d8c489c275594e6.png";
-import { 
+import {
   ChevronRight,
   Store,
   MapPin,
@@ -198,26 +198,7 @@ export default function Profile() {
         </div>
 
         {/* Mobile Navigation */}
-        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-[rgba(0,0,0,0.06)] px-6 py-3 z-50">
-          <div className="flex items-center justify-around">
-            <Link to="/dashboard" className="flex flex-col items-center gap-1 text-[#717182]">
-              <User className="w-6 h-6" strokeWidth={2} />
-              <span className="font-['Inter:Medium',sans-serif] text-xs">Accueil</span>
-            </Link>
-            <Link to="/products" className="flex flex-col items-center gap-1 text-[#717182]">
-              <Store className="w-6 h-6" strokeWidth={2} />
-              <span className="font-['Inter:Medium',sans-serif] text-xs">Produits</span>
-            </Link>
-            <Link to="/orders" className="flex flex-col items-center gap-1 text-[#717182]">
-              <Store className="w-6 h-6" strokeWidth={2} />
-              <span className="font-['Inter:Medium',sans-serif] text-xs">Commandes</span>
-            </Link>
-            <button className="flex flex-col items-center gap-1 text-[#009FB7]">
-              <User className="w-6 h-6" strokeWidth={2} />
-              <span className="font-['Inter:Medium',sans-serif] text-xs">Profil</span>
-            </button>
-          </div>
-        </nav>
+        <MobileNav />
       </div>
     </div>
   );
